@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskMaster Pro | Smart Productivity Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- ========================= -->
+        <!-- HEADER -->
+        <!-- ========================= -->
+
+        <header>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <div>
+
+                    <h1>TaskMaster Pro</h1>
+
+                    <p>Organize • Focus • Achieve</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="today-date">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <span id="currentDate"></span>
+
+                </div>
+
+                <button id="themeToggle">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- HERO SECTION -->
+        <!-- ========================= -->
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h2>
+
+                    Stay Organized.<br>
+
+                    Stay Productive.
+
+                </h2>
+
+                <p>
+
+                    Manage your daily tasks efficiently with priorities,
+
+                    categories, reminders and beautiful dashboards.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- ADD TASK CARD -->
+        <!-- ========================= -->
+
+        <section class="task-card">
+
+            <h2>
+
+                <i class="fa-solid fa-plus-circle"></i>
+
+                Create New Task
+
+            </h2>
+
+            <div class="form-grid">
+
+                <!-- Task -->
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Task
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?">
+
+                </div>
+
+                <!-- Category -->
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        Category
+
+                    </label>
+
+                    <select id="taskCategory">
+
+                        <option value="Study">📚 Study</option>
+
+                        <option value="Work">💼 Work</option>
+
+                        <option value="Personal">🏠 Personal</option>
+
+                        <option value="Shopping">🛒 Shopping</option>
+
+                        <option value="Health">❤️ Health</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Priority -->
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-flag"></i>
+
+                        Priority
+
+                    </label>
+
+                    <select id="taskPriority">
+
+                        <option value="High">
+
+                            🔴 High
+
+                        </option>
+
+                        <option value="Medium" selected>
+
+                            🟡 Medium
+
+                        </option>
+
+                        <option value="Low">
+
+                            🟢 Low
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Date -->
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                        Due Date
+
+                    </label>
+
+                    <input
+                        type="date"
+                        id="taskDate">
+
+                </div>
+
+                <!-- Time -->
+
+                <div class="input-box">
+
+                    <label>
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        Due Time
+
+                    </label>
+
+                    <input
+                        type="time"
+                        id="taskTime">
+
+                </div>
+
+            </div>
+
+            <button id="addTaskBtn">
+
+                <i class="fa-solid fa-circle-plus"></i>
+
+                Add New Task
+
+            </button>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- DASHBOARD -->
+        <!-- ========================= -->
+
+        <section class="dashboard">
+
+            <div class="card total">
+
+                <i class="fa-solid fa-list"></i>
+
+                <h3>Total Tasks</h3>
+
+                <h1 id="totalTasks">
+
+                    0
+
+                </h1>
+
+            </div>
+
+            <div class="card completed">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h3>Completed</h3>
+
+                <h1 id="completedTasks">
+
+                    0
+
+                </h1>
+
+            </div>
+
+            <div class="card pending">
+
+                <i class="fa-solid fa-hourglass-half"></i>
+
+                <h3>Pending</h3>
+
+                <h1 id="pendingTasks">
+
+                    0
+
+                </h1>
+
+            </div>
+
+            <div class="card progress-card">
+
+                <div class="progress-circle">
+
+                    <svg width="130" height="130">
+
+                        <circle
+                            cx="65"
+                            cy="65"
+                            r="54"></circle>
+
+                        <circle
+                            id="progressRing"
+                            cx="65"
+                            cy="65"
+                            r="54"></circle>
+
+                    </svg>
+
+                    <div class="progress-text">
+
+                        <span id="progressPercent">
+
+                            0%
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Productivity
+
+                </p>
+
+            </div>
+
+        </section>        <!-- ========================= -->
+        <!-- SEARCH & ACTIONS -->
+        <!-- ========================= -->
+
+        <section class="toolbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your tasks...">
+
+            </div>
+
+            <div class="toolbar-buttons">
+
+                <button id="exportBtn">
+
+                    <i class="fa-solid fa-file-export"></i>
+
+                    Export
+
+                </button>
+
+                <button id="clearCompleted">
+
+                    <i class="fa-solid fa-trash-can"></i>
+
+                    Clear Completed
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- FILTERS -->
+        <!-- ========================= -->
+
+        <section class="filters">
+
+            <button
+                class="filter-btn active"
+                data-filter="all">
+
+                <i class="fa-solid fa-list"></i>
+
+                All
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="pending">
+
+                <i class="fa-solid fa-hourglass-half"></i>
+
+                Pending
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="completed">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Completed
+
+            </button>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- TASK LIST -->
+        <!-- ========================= -->
+
+        <section class="task-section">
+
+            <div id="taskList">
+
+                <!-- Tasks will be added here dynamically -->
+
+            </div>
+
+            <div
+                class="empty-state"
+                id="emptyState">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+
+                <h2>
+
+                    No Tasks Yet
+
+                </h2>
+
+                <p>
+
+                    Start adding your first task and organize your day.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- FLOATING ACTION BUTTON -->
+    <!-- ========================= -->
+
+    <button
+        class="floating-btn"
+        id="floatingAdd">
+
+        <i class="fa-solid fa-plus"></i>
+
+    </button>
+
+    <!-- ========================= -->
+    <!-- EDIT MODAL -->
+    <!-- ========================= -->
+
+    <div
+        class="modal"
+        id="editModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-pen-to-square"></i>
+
+                    Edit Task
+
+                </h2>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="text"
+                    id="editTaskInput"
+                    placeholder="Task Name">
+
+                <select id="editCategory">
+
+                    <option value="Study">📚 Study</option>
+
+                    <option value="Work">💼 Work</option>
+
+                    <option value="Personal">🏠 Personal</option>
+
+                    <option value="Shopping">🛒 Shopping</option>
+
+                    <option value="Health">❤️ Health</option>
+
+                </select>
+
+                <select id="editPriority">
+
+                    <option value="High">🔴 High</option>
+
+                    <option value="Medium">🟡 Medium</option>
+
+                    <option value="Low">🟢 Low</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="editTaskDate">
+
+                <input
+                    type="time"
+                    id="editTaskTime">
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    id="saveEdit">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save
+
+                </button>
+
+                <button
+                    id="cancelEdit">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- TOAST NOTIFICATION -->
+    <!-- ========================= -->
+
+    <div
+        id="toast"
+        class="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+
+            Task Added Successfully
+
+        </span>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h3>
+
+                TaskMaster Pro
+
+            </h3>
+
+            <p>
+
+                Smart Productivity Dashboard
+
+            </p>
+
+            <div class="footer-icons">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <i class="fa-solid fa-star"></i>
+
+            </div>
+
+            <p class="copyright">
+
+                © 2026 TaskMaster Pro • Designed with ❤️ using HTML, CSS & JavaScript
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
